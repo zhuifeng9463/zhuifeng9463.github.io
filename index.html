@@ -145,6 +145,7 @@
   .coming .label { font-size: 12px; letter-spacing: 4px; color: var(--gold); }
   .coming .title { font-size: 20px; letter-spacing: 4px; color: #F2EBDD; }
   .coming .date { font-family: Georgia, serif; font-size: 14px; color: #CFC5B2; letter-spacing: 1px; }
+  .coming .countdown { font-family: Georgia, serif; font-size: 14px; color: var(--gold); letter-spacing: 2px; }
   .play {
     display: inline-block; margin-top: 28px; font-size: 13px; letter-spacing: 3px;
     color: #E8DCC2; border-bottom: 1px solid var(--gold); padding-bottom: 5px; transition: .25s;
@@ -240,6 +241,7 @@
         <span class="label">即将上映</span>
         <span class="title">《纸船信使》第一季</span>
         <span class="date">2026 年 12 月 28 日 · 首映于本站</span>
+        <span class="countdown" id="countdown"></span>
       </div>
       <a class="play" href="https://opengame.io/g/gbj765nfej" target="_blank" rel="noopener">《纸船信使》小游戏已上线 &nbsp;→&nbsp; 先去玩一玩</a>
     </div>
@@ -257,5 +259,14 @@
       <span>茜茜的小家 · © 2026</span>
     </footer>
   </div>
+<script>
+  (function () {
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var target = new Date('2026-12-28T00:00:00+08:00');
+    var days = Math.ceil((target - new Date()) / 86400000);
+    el.textContent = days > 0 ? '· 距离首映还有 ' + days + ' 天' : (days === 0 ? '· 今天首映' : '· 已首映');
+  })();
+</script>
 </body>
 </html>
